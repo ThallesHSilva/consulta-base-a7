@@ -454,7 +454,7 @@ def extract_brl_value(value: Any) -> str:
     if not raw:
         return ""
 
-    match = re.search(r"R\$\s*([0-9][0-9.,]*)", raw, flags=re.IGNORECASE)
+    match = re.search(r"R\$\s*([0-9][0-9.,]*)(?:\s*(mil)\b)?", raw, flags=re.IGNORECASE)
     if not match:
         return ""
 
@@ -465,6 +465,8 @@ def extract_brl_value(value: Any) -> str:
             amount_text = "".join(parts)
 
     amount = parse_decimal(amount_text)
+    if match.group(2):
+        amount *= 1000
     if amount <= 0:
         return ""
     return decimal_to_brl(amount)

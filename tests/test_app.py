@@ -311,6 +311,15 @@ class DeviceCreditTest(unittest.TestCase):
             "R$ 16.000,00",
         )
 
+    def test_extracts_credit_expressed_in_thousands(self):
+        for credit, expected in (
+            ("Aquisição de aparelhos. Crédito de até R$ 15 mil.", "R$ 15.000,00"),
+            ("R$15 mil", "R$ 15.000,00"),
+            ("R$ 1,5 MIL", "R$ 1.500,00"),
+        ):
+            with self.subTest(credit=credit):
+                self.assertEqual(app.extract_brl_value(credit), expected)
+
     def test_blank_device_credit_returns_empty_value(self):
         self.assertEqual(app.extract_brl_value(""), "")
         self.assertEqual(app.extract_brl_value("sem informacao"), "")
